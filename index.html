@@ -324,25 +324,25 @@ main{
 }
 
 /* =========================================
-   ПРАВАЯ КОЛОНКА С ЛОГОТИПОМ (ЖЕСТКИЕ РАЗМЕРЫ)
+   ПРАВАЯ КОЛОНКА С ЛОГОТИПОМ (ФИНАЛЬНЫЙ ВАРИАНТ)
    ========================================= */
 .title-right{
-  flex:0 0 380px; /* Фиксированная ширина, картинка не распирает слайд */
+  flex:0 0 380px;
   display:flex;
   justify-content:center;
   align-items:center;
   position:relative;
 }
 
-/* Декоративный круг на фоне */
+/* Аккуратная градиентная подложка в виде карточки */
 .title-right::before{
   content: "";
   position: absolute;
-  width: 340px;
-  height: 340px;
+  width: 320px;
+  height: 320px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(46,125,50,0.05) 0%, rgba(74,20,140,0.05) 100%);
-  border: 1px dashed rgba(106,27,154,0.25);
+  background: linear-gradient(135deg, rgba(46,125,50,0.08) 0%, rgba(74,20,140,0.08) 100%);
+  box-shadow: inset 0 0 0 1px rgba(106,27,154,0.1);
   z-index: 0;
 }
 
@@ -351,11 +351,14 @@ main{
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 280px; /* Логотип физически не сможет вылезти за эти рамки */
+  max-width: 260px;
   height: auto;
-  max-height: 280px;
+  max-height: 260px;
   object-fit: contain;
-  mix-blend-mode: multiply; /* Убирает белый фон JPG */
+  
+  /* Магия: плавно растворяем края картинки в прозрачность, скрывая белый фон JPG */
+  -webkit-mask-image: radial-gradient(circle, black 55%, transparent 75%);
+  mask-image: radial-gradient(circle, black 55%, transparent 75%);
 }
 
 /* Нижний колонтитул (год) */
