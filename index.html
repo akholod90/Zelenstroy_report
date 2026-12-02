@@ -116,14 +116,12 @@ main{
   display:flex;
 }
 
-/* Центрирование контента по вертикали */
 .content--center{
   flex-direction:column;
   justify-content:center;
   gap:18px;
 }
 
-/* Две колонки: текст + медиа */
 .content--split{
   display:flex;
   gap:36px;
@@ -131,7 +129,6 @@ main{
   min-height:0;
 }
 
-/* Колонка текста */
 .col-text{
   flex:1 1 0;
   min-width:0;
@@ -141,7 +138,6 @@ main{
   justify-content:center;
 }
 
-/* Колонка медиа */
 .col-media{
   flex:0 0 500px;
   min-width:0;
@@ -188,7 +184,6 @@ main{
 
 .big-num--purple{ color:var(--purple-900); }
 
-/* Акцентная плашка */
 .accent-plaque{
   padding:20px 24px;
   border-radius:16px;
@@ -201,14 +196,13 @@ main{
 }
 
 /* =========================================================
-   4. ТИТУЛЬНЫЙ СЛАЙД (ОБНОВЛЕННАЯ КОМПОЗИЦИЯ)
+   4. ТИТУЛЬНЫЙ СЛАЙД (ИСПРАВЛЕННЫЙ)
    ========================================================= */
 .slide--title{
   padding:0;
   background:#FFFFFF;
 }
 
-/* Декоративные светящиеся круги на фоне */
 .slide--title::before{
   content:"";
   position:absolute;
@@ -249,9 +243,10 @@ main{
   gap:40px;
 }
 
-/* Левая колонка с текстом */
+/* Левая колонка */
 .title-left{
-  flex:1.1;
+  flex:1 1 0;
+  min-width:0; /* Защита от распирания */
   display:flex;
   flex-direction:column;
   justify-content:center;
@@ -322,39 +317,45 @@ main{
 }
 
 .title-logo-er img{
-  height:60px; /* Сделали чуть компактнее */
+  height:60px;
   width:auto;
   object-fit:contain;
   display:block;
 }
 
-/* Правая колонка с логотипом */
+/* =========================================
+   ПРАВАЯ КОЛОНКА С ЛОГОТИПОМ (ЖЕСТКИЕ РАЗМЕРЫ)
+   ========================================= */
 .title-right{
-  flex:0.9;
+  flex:0 0 380px; /* Фиксированная ширина, картинка не распирает слайд */
   display:flex;
   justify-content:center;
   align-items:center;
-}
-
-/* Контейнер-подложка для логотипа, чтобы он не висел в пустоте */
-.title-logo-holder{
   position:relative;
-  width:420px;
-  height:420px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  background:linear-gradient(135deg, rgba(46,125,50,0.06) 0%, rgba(74,20,140,0.06) 100%);
-  border-radius:50%; /* Делаем мягкую круглую подложку */
-  border: 1px dashed rgba(106,27,154,0.2);
 }
 
-/* Убираем тень и используем blend-mode, чтобы убрать белый фон JPG */
-.title-logo-holder img{
-  width:85%; /* Логотип занимает 85% от подложки */
-  height:85%;
-  object-fit:contain;
-  mix-blend-mode: multiply; /* Магия: белый фон картинки становится прозрачным */
+/* Декоративный круг на фоне */
+.title-right::before{
+  content: "";
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(46,125,50,0.05) 0%, rgba(74,20,140,0.05) 100%);
+  border: 1px dashed rgba(106,27,154,0.25);
+  z-index: 0;
+}
+
+/* Сам логотип */
+.title-right img{
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 280px; /* Логотип физически не сможет вылезти за эти рамки */
+  height: auto;
+  max-height: 280px;
+  object-fit: contain;
+  mix-blend-mode: multiply; /* Убирает белый фон JPG */
 }
 
 /* Нижний колонтитул (год) */
@@ -566,7 +567,6 @@ main{
   line-height:1.6;
 }
 
-/* Правая колонка с 3 фото в ряд (слайд 4) */
 .case-media-3{
   flex:1 1 0;
   min-width:0;
@@ -585,7 +585,6 @@ main{
   display:block;
 }
 
-/* Правая колонка с 2 фото друг под другом (слайд 5) */
 .case-media-2{
   flex:0 0 500px;
   min-width:0;
@@ -604,7 +603,6 @@ main{
   display:block;
 }
 
-/* Правая колонка с 2×2 фото (слайд 6) */
 .case-media-4{
   flex:0 0 520px;
   min-width:0;
@@ -954,7 +952,6 @@ main{
    15. ПЕЧАТЬ В PDF
    ========================================================= */
 @media print{
-
   @page{
     size:338.7mm 190.5mm;
     margin:0;
@@ -997,7 +994,7 @@ main{
     <div class="title-bar"></div>
 
     <div class="title-body">
-      <!-- Левая колонка -->
+      <!-- Левая колонка с текстом -->
       <div class="title-left">
         <h1>Эффективное управление муниципальным бюджетным учреждением</h1>
         <p class="subtitle">Опыт МБУ «Зеленстрой»</p>
@@ -1016,7 +1013,7 @@ main{
         </div>
       </div>
 
-      <!-- Правая колонка с крупным логотипом -->
+      <!-- Правая колонка с логотипом -->
       <div class="title-right">
         <img src="лого зс.jpg" alt="Логотип МБУ «Зеленстрой»" />
       </div>
@@ -1041,7 +1038,6 @@ main{
       </p>
 
       <div class="dir-grid">
-
         <article class="dir-card">
           <div class="dir-photo">
             <img src="благоустройство.jpg" alt="Благоустройство и озеленение территории города" />
@@ -1068,7 +1064,6 @@ main{
             <p>Организация мест отдыха — создание и поддержание комфортных и безопасных зон для жителей.</p>
           </div>
         </article>
-
       </div>
     </div>
   </section>
@@ -1082,7 +1077,6 @@ main{
     </header>
 
     <div class="content content--center">
-
       <div class="mz-intro">
         <p>В 2025 году муниципальное задание было выполнено на 100%. Также мы стали лучшими в сфере закупок среди муниципальных учреждений города.</p>
         <p>В 2026 году выполнение муниципального задания также планируется в полном объёме.</p>
@@ -1091,7 +1085,6 @@ main{
       <p class="mz-label">Муниципальное задание на 2026 год:</p>
 
       <div class="stat-grid">
-
         <div class="stat-card">
           <p class="stat-desc">Организация благоустройства и озеленения:</p>
           <div class="stat-num">222,5692 га</div>
@@ -1116,7 +1109,6 @@ main{
           <p class="stat-desc">Осуществление лесовосстановления и лесоразведения:</p>
           <div class="stat-num">298,87 га</div>
         </div>
-
       </div>
     </div>
   </section>
@@ -1291,7 +1283,6 @@ main{
       </p>
 
       <div class="mto-grid">
-
         <div class="mto-col">
           <div class="mto-text">
             <p>
@@ -1317,7 +1308,6 @@ main{
             <img src="ледовар.png" alt="Два «Ледовара» для заливки льда" />
           </div>
         </div>
-
       </div>
     </div>
   </section>
@@ -1361,7 +1351,6 @@ main{
       </p>
 
       <div class="plaque-row">
-
         <div class="plaque">
           <h3>Инфраструктура для техники и материалов</h3>
           <p>
@@ -1384,7 +1373,6 @@ main{
             ежедневной работы.
           </p>
         </div>
-
       </div>
     </div>
   </section>
