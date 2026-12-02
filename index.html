@@ -208,14 +208,14 @@ main{
   background:#FFFFFF;
 }
 
-/* Декоративные светящиеся круги */
+/* Декоративные светящиеся круги на фоне */
 .slide--title::before{
   content:"";
   position:absolute;
   top:-220px; right:-140px;
   width:640px; height:640px;
   border-radius:50%;
-  background:radial-gradient(circle,rgba(106,27,154,.13) 0%,rgba(106,27,154,0) 68%);
+  background:radial-gradient(circle,rgba(106,27,154,.10) 0%,rgba(106,27,154,0) 68%);
   pointer-events:none;
 }
 .slide--title::after{
@@ -224,7 +224,7 @@ main{
   bottom:-260px; left:-160px;
   width:720px; height:720px;
   border-radius:50%;
-  background:radial-gradient(circle,rgba(46,125,50,.12) 0%,rgba(46,125,50,0) 68%);
+  background:radial-gradient(circle,rgba(46,125,50,.10) 0%,rgba(46,125,50,0) 68%);
   pointer-events:none;
 }
 
@@ -246,7 +246,7 @@ main{
   flex-direction:row;
   align-items:center;
   padding:0 80px;
-  gap:20px;
+  gap:40px;
 }
 
 /* Левая колонка с текстом */
@@ -259,7 +259,7 @@ main{
 
 .title-left h1{
   margin:0;
-  max-width:680px;
+  max-width:660px;
   font-family:'Montserrat',system-ui,sans-serif;
   font-size:42px;
   font-weight:800;
@@ -322,13 +322,13 @@ main{
 }
 
 .title-logo-er img{
-  height:70px;
+  height:60px; /* Сделали чуть компактнее */
   width:auto;
   object-fit:contain;
   display:block;
 }
 
-/* Правая колонка с крупным логотипом */
+/* Правая колонка с логотипом */
 .title-right{
   flex:0.9;
   display:flex;
@@ -336,13 +336,25 @@ main{
   align-items:center;
 }
 
-.title-right img{
-  width:100%;
-  max-width:380px; /* Крупный, но не выходит за границы */
-  height:auto;
-  max-height:500px;
+/* Контейнер-подложка для логотипа, чтобы он не висел в пустоте */
+.title-logo-holder{
+  position:relative;
+  width:420px;
+  height:420px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg, rgba(46,125,50,0.06) 0%, rgba(74,20,140,0.06) 100%);
+  border-radius:50%; /* Делаем мягкую круглую подложку */
+  border: 1px dashed rgba(106,27,154,0.2);
+}
+
+/* Убираем тень и используем blend-mode, чтобы убрать белый фон JPG */
+.title-logo-holder img{
+  width:85%; /* Логотип занимает 85% от подложки */
+  height:85%;
   object-fit:contain;
-  filter: drop-shadow(0 15px 30px rgba(25,30,50,.1));
+  mix-blend-mode: multiply; /* Магия: белый фон картинки становится прозрачным */
 }
 
 /* Нижний колонтитул (год) */
