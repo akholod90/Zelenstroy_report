@@ -196,7 +196,7 @@ main{
 }
 
 /* =========================================================
-   4. ТИТУЛЬНЫЙ СЛАЙД (ИСПРАВЛЕННЫЙ)
+   4. ТИТУЛЬНЫЙ СЛАЙД
    ========================================================= */
 .slide--title{
   padding:0;
@@ -246,7 +246,7 @@ main{
 /* Левая колонка */
 .title-left{
   flex:1 1 0;
-  min-width:0; /* Защита от распирания */
+  min-width:0;
   display:flex;
   flex-direction:column;
   justify-content:center;
@@ -324,43 +324,27 @@ main{
 }
 
 /* =========================================
-   ПРАВАЯ КОЛОНКА С ЛОГОТИПОМ (ИСПРАВЛЕНО)
+   ПРАВАЯ КОЛОНКА С ЛОГОТИПОМ (БЕЗ ПОДЛОЖЕК)
    ========================================= */
 .title-right{
-  flex:0 0 380px;
+  flex:0 0 450px; /* Широкая колонка для крупного логотипа */
   display:flex;
   justify-content:center;
   align-items:center;
   position:relative;
 }
 
-/* Декоративный круг на фоне (добавили ему мягкую тень) */
-.title-right::before{
-  content: "";
-  position: absolute;
-  width: 340px;
-  height: 340px;
-  border-radius: 50%;
-  background: #F8F8FA; /* Однородный светлый фон */
-  border: 1px dashed rgba(106,27,154,0.25);
-  box-shadow: 0 10px 30px rgba(25,30,50,0.06); /* Тень для круга */
-  z-index: 0;
-}
-
 /* Сам логотип */
 .title-right img{
-  position: relative;
-  z-index: 1;
   width: 100%;
-  max-width: 300px;
+  max-width: 420px;
   height: auto;
   object-fit: contain;
   
-  /* Магия: белый фон картинки станет прозрачным */
-  mix-blend-mode: multiply; 
-  
-  /* Тень для картинки убрана, чтобы не обводить квадрат */
+  /* Красивая мягкая тень, которая повторяет форму листа */
+  filter: drop-shadow(0 15px 35px rgba(46,125,50,0.25));
 }
+
 /* Нижний колонтитул (год) */
 .title-footer{
   position:relative;
@@ -1016,10 +1000,11 @@ main{
         </div>
       </div>
 
-           <!-- Правая колонка с логотипом -->
+      <!-- Правая колонка с логотипом -->
       <div class="title-right">
-        <img src="лого зс.jpg" alt="Логотип МБУ «Зеленстрой»" />
+        <img src="лого зс.png" alt="Логотип МБУ «Зеленстрой»" />
       </div>
+    </div>
 
     <div class="title-footer">
       <span class="year">2026 год</span>
